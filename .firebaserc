@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "firebase deploy --only firestore,storage,hosting": "mohana-travels"
+  },
+  "targets": {},
+  "etags": {}
+}

@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // >>> EDIT THIS: the email address(es) allowed to use Mohana Travels (lower-case).
+    // Only these accounts can read or write anything. Keep the same list in storage.rules.
+    function owner() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() in ['owner@example.com'];
+    }
+
+    // Business records. Nothing is erased by accident: a record must be marked deleted
+    // (moved to the recycle bin) before the rules allow it to be removed for good.
+    match /{coll}/{id} {
+      allow read: if owner() && coll in ['trips', 'customers', 'people', 'payments', 'expenses', 'drivers', 'documents'];
+      allow create, update: if owner()
+        && coll in ['trips', 'customers', 'people', 'payments', 'expenses', 'drivers', 'documents']
+        && request.resource.data.id == id;
+      allow delete: if owner()
+        && coll in ['trips', 'customers', 'people', 'payments', 'expenses', 'drivers', 'documents']
+        && resource.data.deleted == true;
+    }
+
+    // Settings and business information (cannot be deleted).
+    match /settings/{id} {
+      allow read, write: if owner() && request.method != 'delete';
+    }
+
+    // The list of signed-in devices. The rules refuse to store more than 4.
+    match /deviceRegistry/{id} {
+      allow read: if owner();
+      allow create, update: if owner() && request.resource.data.devices.keys().size() <= 4;
+    }
+
+    // Backup history is write-once: it can be read and added to, never edited or deleted.
+    match /backups/{id} {
+      allow read, create: if owner();
+    }
+
+    // everything else is closed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

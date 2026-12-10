@@ -1,0 +1,12 @@
+import { start, login, waitIn } from "./harness.mjs";
+const D = "/tmp/claude-0/-home-claude/7743d743-4701-589f-a470-c63a455e7f06/scratchpad/";
+const h = await start(); const p = await h.device("s1"); await login(p); await waitIn(p); await p.waitForTimeout(500);
+const d = new Date(Date.now() + 5 * 864e5).toISOString().slice(0, 10);
+await p.click('#tabs button:has-text("Trips")'); await p.click('#view-trips [data-act=new]');
+await p.fill("#bFrom", d); await p.fill("#bTo", d); await p.fill("#bCustomer", "Sengundhar School"); await p.fill("#bDest", "Puducherry → Ooty"); await p.fill("#bPhone", "9876543210");
+await p.fill("#bPrice", "500"); await p.fill("#bAdvance", "5000"); await p.click("#bSubmit"); await p.waitForTimeout(500);
+await p.screenshot({ path: D + "trips.png" });
+await p.click('#view-trips [data-act=trip]'); await p.waitForTimeout(300); await p.screenshot({ path: D + "tripfile.png" });
+await p.click("#panelClose"); await p.click('#tabs button:has-text("Settings")'); await p.waitForTimeout(300);
+await p.screenshot({ path: D + "settings.png", fullPage: false });
+await h.close();

@@ -1,0 +1,30 @@
+<!-- login / device gate: nothing else is visible until the person signs in -->
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <img class="gate-logo" src="mohana-logo.png" alt="Mohana">
+    <h1>Mohana Travels</h1>
+    <div id="gateBody"><p class="tiny">Starting…</p></div>
+  </div>
+</div>
+
+<!-- side panel used by the new screens (forms, trip file) -->
+<div class="scrim pscrim" id="pscrim" hidden></div>
+<aside class="drawer panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" hidden>
+  <div class="drawer-head">
+    <div>
+      <p class="eyebrow" id="panelKicker"></p>
+      <h2 id="panelTitle"></h2>
+    </div>
+    <button type="button" class="icon-btn" id="panelClose" aria-label="Close">✕</button>
+  </div>
+  <div id="panelBody"></div>
+</aside>
+<!--SPLIT-->
+<section class="wrap view" id="view-trips" hidden></section>
+<section class="wrap view" id="view-customers" hidden></section>
+<section class="wrap view" id="view-payments" hidden></section>
+<section class="wrap view" id="view-expenses" hidden></section>
+<section class="wrap view" id="view-reports" hidden></section>
+<section class="wrap view" id="view-fleet" hidden></section>
+<section class="wrap view" id="view-documents" hidden></section>
+<section class="wrap view" id="view-settings" hidden></section>
